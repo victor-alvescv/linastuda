@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinaStuda</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  </head>
+  <body>
+    <div id="loader">
+      <div class="loader-logo">LinaStuda ✦</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+    </div>
+
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar">
+        <figure class="sidebar__logo--wrapper">
+          <img
+            src="./assets/lina logo.png"
+            class="sidebar__logo"
+            alt="LinaStuda"
+          />
+        </figure>
+        <div class="nav-label">Navegação</div>
+        <div class="nav-item active" onclick="showPanel('hoje')">
+          <span class="nav-icon">📋</span> <span>Tarefas de Hoje</span>
+        </div>
+        <div class="nav-item" onclick="showPanel('materias')">
+          <span class="nav-icon">📚</span> <span>Matérias e Conteúdos</span>
+        </div>
+        <div class="nav-item" onclick="showPanel('progresso')">
+          <span class="nav-icon">📈</span> <span>Meu Progresso</span>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="streak-label">🔥 Sequência atual</div>
+          <div class="streak-card">
+            <div class="streak-value" id="sidebar-streak">0</div>
+            <div class="streak-unit">dias estudando</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div id="panel-hoje" class="panel active">
+          <div class="panel-title">Tarefas de Hoje</div>
+          <div class="panel-sub" id="hoje-data"></div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-box-label">Concluídas</div>
+              <div
+                class="stat-box-value"
+                id="stat-done"
+                style="color: var(--accent)"
+              >
+                0
+              </div>
+              <div class="stat-box-sub">tarefas hoje</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">Pendentes</div>
+              <div
+                class="stat-box-value"
+                id="stat-pending"
+                style="color: var(--amber)"
+              >
+                0
+              </div>
+              <div class="stat-box-sub">tarefas hoje</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">Total hoje</div>
+              <div class="stat-box-value" id="stat-total">0</div>
+              <div class="stat-box-sub">adicionadas</div>
+            </div>
+          </div>
+          <div class="progress-wrap card">
+            <div class="progress-header">
+              <span class="progress-title">Progresso do dia</span
+              ><span class="progress-pct" id="prog-pct">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="prog-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Adicionar tarefa</div>
+            <div class="add-row">
+              <input
+                type="text"
+                class="main-input"
+                id="task-input"
+                placeholder="Ex: Revisar funções e gráficos..."
+              />
+              <select id="task-materia">
+                <option value="">Sem matéria</option>
+              </select>
+              <button class="btn" id="add-btn" onclick="addTask()">
+                Adicionar
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Lista de tarefas</div>
+            <div class="todo-list" id="todo-list">
+              <div class="empty">
+                <div class="empty-icon">✏️</div>
+                Nenhuma tarefa ainda. Adicione uma acima!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-materias" class="panel">
+          <div class="panel-title">Matérias e Conteúdos</div>
+          <div class="panel-sub">
+            Conteúdos em ordem de frequência no ENEM. Marque o que você já
+            domina.
+          </div>
+          <div class="stats-row" style="grid-template-columns: 1fr 1fr">
+            <div class="stat-box">
+              <div class="stat-box-label">Conteúdos dominados</div>
+              <div
+                class="stat-box-value"
+                id="stat-master"
+                style="color: var(--teal)"
+              >
+                0
+              </div>
+              <div class="stat-box-sub">de 100 no total</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">Matérias iniciadas</div>
+              <div
+                class="stat-box-value"
+                id="stat-mats-started"
+                style="color: var(--blue)"
+              >
+                0
+              </div>
+              <div class="stat-box-sub">de 10 matérias</div>
+            </div>
+          </div>
+          <div class="subjects-grid" id="subjects-grid"></div>
+        </div>
+
+        <div id="panel-progresso" class="panel">
+          <div class="panel-title">Meu Progresso</div>
+          <div class="panel-sub">Acompanhe sua evolução ao longo do tempo.</div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-box-label">🔥 Sequência</div>
+              <div
+                class="stat-box-value"
+                id="prog-streak"
+                style="color: var(--amber)"
+              >
+                0
+              </div>
+              <div class="stat-box-sub">dias seguidos</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">✅ Total de tarefas</div>
+              <div
+                class="stat-box-value"
+                id="prog-tasks-total"
+                style="color: var(--accent)"
+              >
+                0
+              </div>
+              <div class="stat-box-sub">concluídas</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">🧠 Conteúdos</div>
+              <div
+                class="stat-box-value"
+                id="prog-concepts"
+                style="color: var(--teal)"
+              >
+                0
+              </div>
+              <div class="stat-box-sub">dominados</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Últimos 7 dias</div>
+            <div class="week-grid" id="week-grid"></div>
+          </div>
+          <div class="card">
+            <div class="card-label">Progresso por matéria</div>
+            <div id="mat-progress-list"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-nav">
+      <div class="mobile-nav-inner">
+        <button class="mobile-nav-item active" onclick="showPanel('hoje')">
+          <span class="mn-icon">📋</span>Hoje
+        </button>
+        <button class="mobile-nav-item" onclick="showPanel('materias')">
+          <span class="mn-icon">📚</span>Matérias
+        </button>
+        <button class="mobile-nav-item" onclick="showPanel('progresso')">
+          <span class="mn-icon">📈</span>Progresso
+        </button>
+      </div>
+    </nav>
+  </body>
+</html>
